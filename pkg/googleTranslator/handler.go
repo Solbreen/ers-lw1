@@ -59,7 +59,10 @@ func TranslatorHandler(sourceLang, targetLang, sourceText string) string {
 	req.Header.Add("Content-Type", "application/json")
 
 	var res *http.Response
-	res, _ = http.DefaultClient.Do(req)
+	res, err = http.DefaultClient.Do(req)
+	if err != nil {
+		panic(err)
+	}
 
 	defer res.Body.Close()
 
